@@ -489,6 +489,13 @@
       "window_end_jst": "21:00",
       "times_per_day": 3,
       "template": "こちらblueskybot、フォロワー募集中！📱"
+    },
+    {
+      "id": "githubbot_promo",
+      "window_start_jst": "09:00",
+      "window_end_jst": "21:00",
+      "times_per_day": 3,
+      "template": "個人開発のリポジトリ運用を自動化する「githubbot」を、参加できる公開プロジェクトとして整備しました。\nIssue整理・PRラベル・Dependabot自動マージの標準セットと、一括導入インストーラ入り。good first issue も3件あります。参加歓迎です。\nhttps://github.com/Arbeit2025/githubbot\n#個人開発 #GitHub"
     }
   ]
 }

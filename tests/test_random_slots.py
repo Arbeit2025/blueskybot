@@ -59,7 +59,8 @@ class ResolvedRandomSlotTests(unittest.TestCase):
     def test_three_posts_spread_over_segments(self):
         for offset in range(60):
             day = date(2026, 1, 1) + timedelta(days=offset)
-            slots = post_daily.resolved_random_slots(CONFIG, day)
+            slots = [s for s in post_daily.resolved_random_slots(CONFIG, day)
+                     if s["id"].startswith("follower_recruit")]
             self.assertEqual(len(slots), 3)
             self.assertEqual(
                 [s["id"] for s in slots],
@@ -81,9 +82,24 @@ class ResolvedRandomSlotTests(unittest.TestCase):
 
     def test_production_template_is_exact(self):
         for slot in post_daily.resolved_random_slots(CONFIG, date(2026, 11, 3)):
-            self.assertEqual(slot["template"], "こちらblueskybot、フォロワー募集中！📱")
+            if slot["id"].startswith("follower_recruit"):
+                self.assertEqual(slot["template"], "こちらblueskybot、フォロワー募集中！📱")
         entry = CONFIG["random_slots"][0]
         self.assertEqual(entry["id"], "follower_recruit")
+        self.assertEqual(entry["times_per_day"], 3)
+
+    def test_production_githubbot_template_is_exact(self):
+        template = (
+            "個人開発のリポジトリ運用を自動化する「githubbot」を、参加できる公開プロジェクトとして整備しました。\n"
+            "Issue整理・PRラベル・Dependabot自動マージの標準セットと、一括導入インストーラ入り。good first issue も3件あります。参加歓迎です。\n"
+            "https://github.com/Arbeit2025/githubbot\n"
+            "#個人開発 #GitHub")
+        resolved = [s for s in post_daily.resolved_random_slots(CONFIG, date(2026, 11, 3))
+                    if s["id"].startswith("githubbot_promo")]
+        self.assertEqual(len(resolved), 3)
+        for slot in resolved:
+            self.assertEqual(slot["template"], template)
+        entry = next(e for e in CONFIG["random_slots"] if e["id"] == "githubbot_promo")
         self.assertEqual(entry["times_per_day"], 3)
 
 
