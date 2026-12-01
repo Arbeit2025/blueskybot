@@ -65,17 +65,17 @@ class SlotIsolationTests(unittest.TestCase):
         self.assertIn("internal_error", statuses)
         self.assertIn("posted", statuses)
         self.assertEqual(report["counts"].get("internal_error"), 1)
-        self.assertEqual(report["counts"].get("posted"), 8)  # the other due slots
+        self.assertEqual(report["counts"].get("posted"), 9)  # the other due slots
         self.assertEqual(report["exit_code"], 1)
 
     def test_second_slot_crash_still_reports_first(self):
-        # promo_morning (10:00) is the last of the nine due slots.
+        # promo_morning (10:00) is the last of the ten due slots.
         code, report = self._run_due("promo_morning")
         self.assertEqual(code, 1)
         statuses = [o["status"] for o in report["outcomes"]]
         self.assertEqual(statuses[0], "posted")
         self.assertEqual(statuses[-1], "internal_error")
-        self.assertEqual(len(statuses), 9)
+        self.assertEqual(len(statuses), 10)
 
     def test_no_crash_keeps_exit_zero(self):
         code, report = self._run_due("no_such_slot")

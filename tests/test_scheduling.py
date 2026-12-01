@@ -43,7 +43,7 @@ class DueSlotsTests(unittest.TestCase):
             "extra_0945_promo", "promo_morning"])
         self.assertEqual(self.ids(14, 0, 1), [
             "extra_1215_promo", "extra_1230_recruit", "extra_1245_promo",
-            "githubbot_promo_1",
+            "githubbot_promo_2",
             "extra_1300_recruit", "extra_1315_promo", "extra_1330_recruit",
             "extra_1345_promo", "extra_1400_recruit"])
 

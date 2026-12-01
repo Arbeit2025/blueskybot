@@ -96,11 +96,11 @@ class ResolvedRandomSlotTests(unittest.TestCase):
             "#個人開発 #GitHub")
         resolved = [s for s in post_daily.resolved_random_slots(CONFIG, date(2026, 11, 3))
                     if s["id"].startswith("githubbot_promo")]
-        self.assertEqual(len(resolved), 3)
+        self.assertEqual(len(resolved), 6)
         for slot in resolved:
             self.assertEqual(slot["template"], template)
         entry = next(e for e in CONFIG["random_slots"] if e["id"] == "githubbot_promo")
-        self.assertEqual(entry["times_per_day"], 3)
+        self.assertEqual(entry["times_per_day"], 6)
 
 
 class RandomConfigValidationTests(unittest.TestCase):
