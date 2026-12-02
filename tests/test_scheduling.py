@@ -40,22 +40,23 @@ class DueSlotsTests(unittest.TestCase):
         self.assertEqual(self.ids(10, 0, 1), [
             "extra_0815_recruit", "extra_0830_promo", "extra_0845_recruit",
             "recruit_morning", "extra_0915_promo", "extra_0930_recruit",
-            "extra_0945_promo", "promo_morning"])
+            "extra_0945_promo", "githubbot_contributors", "promo_morning"])
         self.assertEqual(self.ids(14, 0, 1), [
-            "extra_1215_promo", "extra_1230_recruit", "extra_1245_promo",
-            "githubbot_promo_2",
-            "extra_1300_recruit", "extra_1315_promo", "extra_1330_recruit",
-            "extra_1345_promo", "extra_1400_recruit"])
+            "extra_1215_promo", "extra_1230_recruit",
+            "githubbot_feature_installer",
+            "extra_1245_promo", "extra_1300_recruit", "extra_1315_promo",
+            "extra_1330_recruit", "extra_1345_promo", "extra_1400_recruit"])
 
     def test_missed_ticks_are_caught_up_in_order(self):
         self.assertEqual(self.ids(9, 47), [
             "greeting_morning", "extra_0815_recruit", "extra_0830_promo",
             "extra_0845_recruit", "recruit_morning", "extra_0915_promo",
-            "extra_0930_recruit", "extra_0945_promo"])
+            "extra_0930_recruit", "extra_0945_promo", "githubbot_contributors"])
         self.assertEqual(self.ids(10), [
             "greeting_morning", "extra_0815_recruit", "extra_0830_promo",
             "extra_0845_recruit", "recruit_morning", "extra_0915_promo",
-            "extra_0930_recruit", "extra_0945_promo", "promo_morning"])
+            "extra_0930_recruit", "extra_0945_promo", "githubbot_contributors",
+            "promo_morning"])
 
     def test_midnight_keeps_the_original_date(self):
         now = datetime(2026, 10, 30, 0, tzinfo=TZ)

@@ -91,16 +91,29 @@ class ResolvedRandomSlotTests(unittest.TestCase):
     def test_production_githubbot_template_is_exact(self):
         template = (
             "個人開発のリポジトリ運用を自動化する「githubbot」を、参加できる公開プロジェクトとして整備しました。\n"
-            "Issue整理・PRラベル・Dependabot自動マージの標準セットと、一括導入インストーラ入り。good first issue も3件あります。参加歓迎です。\n"
+            "Issue整理・PRラベル・Dependabot自動マージの標準セットと、一括導入インストーラ入り。good first issue も5件あります。参加歓迎です。\n"
             "https://github.com/Arbeit2025/githubbot\n"
             "#個人開発 #GitHub")
         resolved = [s for s in post_daily.resolved_random_slots(CONFIG, date(2026, 11, 3))
                     if s["id"].startswith("githubbot_promo")]
-        self.assertEqual(len(resolved), 6)
+        self.assertEqual(len(resolved), 2)
         for slot in resolved:
             self.assertEqual(slot["template"], template)
         entry = next(e for e in CONFIG["random_slots"] if e["id"] == "githubbot_promo")
-        self.assertEqual(entry["times_per_day"], 6)
+        self.assertEqual(entry["times_per_day"], 2)
+
+    def test_production_githubbot_content_slots(self):
+        ids = {"githubbot_feature_installer", "githubbot_feature_automerge",
+               "githubbot_tip", "githubbot_contributors"}
+        entries = {e["id"]: e for e in CONFIG["random_slots"]}
+        for slot_id in ids:
+            self.assertIn(slot_id, entries)
+            self.assertEqual(entries[slot_id]["times_per_day"], 1)
+        resolved = [s for s in post_daily.resolved_random_slots(CONFIG, date(2026, 11, 3))
+                    if s["id"].startswith("githubbot_")]
+        self.assertEqual(len(resolved), 6)  # promo x2 + content x4 per day
+        templates = {s["template"] for s in resolved}
+        self.assertEqual(len(templates), 5)  # all five texts differ
 
 
 class RandomConfigValidationTests(unittest.TestCase):
